@@ -6,45 +6,6 @@
 
 <title>31 días para nosotros ❤️</title>
 
-.pokemon-lateral {
-    position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: clamp(110px, 12vw, 175px);
-    height: 340px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    z-index: 1;
-    pointer-events: none;
-}
-
-.pokemon-lateral img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-
-    filter: drop-shadow(0 5px 12px #0008);
-}
-
-.pokemon-izquierda {
-    left: 2%;
-}
-
-.pokemon-derecha {
-    right: 2%;
-}
-
-/* En pantallas pequeñas se ocultan */
-@media (max-width: 1100px) {
-    .pokemon-lateral {
-        display: none;
-    }
-}
-
 
 
 <style>
@@ -300,6 +261,51 @@ footer {
         padding: 32px 20px;
     }
 }
+
+
+/* ============================= */
+/* POKÉMON DECORATIVOS LATERALES */
+/* ============================= */
+
+.pokemon-lateral {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: clamp(110px, 12vw, 175px);
+    height: 340px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pokemon-lateral img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(0 5px 12px #0008);
+}
+
+.pokemon-izquierda {
+    left: 2%;
+}
+
+.pokemon-derecha {
+    right: 2%;
+}
+
+/* En pantallas pequeñas se ocultan */
+@media (max-width: 1100px) {
+    .pokemon-lateral {
+        display: none;
+    }
+}
+
 </style>
 </head>
 
