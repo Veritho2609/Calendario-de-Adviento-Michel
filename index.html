@@ -235,6 +235,28 @@ footer {
     margin: 15px;
 }
 
+
+/* BOTÓN ESPECIAL DEL FORMULARIO DÍA 6 */
+.boton-recuerdos {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 14px 24px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #a63d50, #76233c);
+    color: white;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    box-shadow: 0 5px 14px #0003;
+    transition: .25s;
+}
+
+.boton-recuerdos:hover {
+    transform: translateY(-3px);
+    background: #8b3142;
+}
+
+
 @keyframes aparecer {
     from {
         opacity: 0;
@@ -386,6 +408,8 @@ footer {
 
         <p id="mensaje"></p>
 
+        <div id="formularioDia" hidden></div>
+
         <p>❤️ Con amor, para ti.</p>
 
     </div>
@@ -436,10 +460,11 @@ const dias = [
     },
     // ==================== DÍA 6 ====================
     {
-            "titulo": "Un recuerdo para guardar",
-            "mensaje": "Quiero que nunca nos falten momentos de esos que parecen pequeños, pero que después recordamos con muchísimo cariño. Porque muchas veces la felicidad está justamente ahí.",
-            "tipo": "Recuerdos",
-            "imagen": ""
+    "titulo": "Un recuerdo para guardar",
+    "mensaje": "Hay momentos que quizá cuando suceden parecen cualquier cosa, pero que terminan convirtiéndose en recuerdos que nos sacan una sonrisa. A mí me hacen feliz muchas cosas de ti: cuando me llamas princesa, acaricias mi cabello, me das besitos en la frente o simplemente te preocupas por mí. También me encantan nuestras tonterías, cuando comenzamos a bromear y terminamos jugando como dos niños pequeños. Son esos pequeños momentos los que quiero seguir guardando contigo. Hoy quiero invitarte a recordar un poquito, pero también a imaginar todo lo bonito que todavía nos falta por vivir. ❤️",
+    "tipo": "Recuerdos",
+    "imagen": "",
+    "formulario": "PEGA_AQUI_TU_ENLACE_DE_GOOGLE_FORMS"
     },
     // ==================== DÍA 7 ====================
     {
@@ -728,6 +753,31 @@ function abrirDia(indice) {
 
     document.getElementById("mensaje").textContent =
         dia.mensaje;
+
+    
+// MOSTRAR FORMULARIO SOLO EN EL DÍA QUE LO TENGA
+const formularioDia = document.getElementById("formularioDia");
+
+formularioDia.innerHTML = "";
+
+if (dia.formulario) {
+    const botonFormulario = document.createElement("a");
+
+    botonFormulario.href = dia.formulario;
+    botonFormulario.target = "_blank";
+    botonFormulario.rel = "noopener noreferrer";
+    botonFormulario.className = "boton-recuerdos";
+
+    botonFormulario.textContent =
+        "♡ Responder nuestras preguntas ♡";
+
+    formularioDia.appendChild(botonFormulario);
+    formularioDia.hidden = false;
+
+} else {
+    formularioDia.hidden = true;
+}
+
 
     document.getElementById("tipo").textContent =
         dia.tipo;
