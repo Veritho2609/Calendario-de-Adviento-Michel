@@ -332,6 +332,21 @@ footer {
     }
 }
 
+/* REPRODUCTOR DE LA CANCIÓN */
+.video-dia {
+    width: 100%;
+    margin: 22px auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #0003;
+}
+
+.video-dia iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
 </style>
 </head>
 
@@ -407,6 +422,8 @@ footer {
         <img id="imagen" hidden>
 
         <p id="mensaje"></p>
+        
+        <div id="videoDia" class="video-dia" hidden></div>
 
         <div id="formularioDia" hidden></div>
 
@@ -475,10 +492,11 @@ const dias = [
     },
     // ==================== DÍA 8 ====================
     {
-            "titulo": "¡Has encontrado una Pokébola!",
-            "mensaje": "¡Felicidades, entrenador! Has encontrado una recompensa especial. Esta Pokébola contiene un abrazo, muchos besos y una invitación para seguir coleccionando aventuras conmigo. ⚡",
-            "tipo": "Pokémon",
-            "imagen": "imagenes/pokebola.png"
+            "titulo": "Una canción que me recordó a ti ❤️",
+            "mensaje": "Hoy quiero compartirte una canción que me gusta mucho y que, de alguna manera, me recuerda a lo bonito que es compartir mis días contigo. Me gusta cómo me haces sentir, cómo podemos reírnos de cualquier tontería y cómo hasta los momentos más sencillos se vuelven especiales cuando estoy contigo. No sé si esta canción consiga expresar exactamente lo que siento, pero quería que la escucharas y supieras que, mientras la elegía, estaba pensando en ti. Espero que te guste, amor. ❤️",
+            "tipo": "Un pequeño regalo musical 🎵",
+            "imagen": "",
+            "video": "g7OiLSub5Pg"
     },
     // ==================== DÍA 9 ====================
     {
@@ -754,6 +772,24 @@ function abrirDia(indice) {
     document.getElementById("mensaje").textContent =
         dia.mensaje;
 
+    // MOSTRAR VIDEO CUANDO EL DÍA TENGA UNA CANCIÓN
+const videoDia = document.getElementById("videoDia");
+
+videoDia.innerHTML = "";
+
+if (dia.video) {
+    videoDia.innerHTML = `
+        <iframe
+            src="https://www.youtube.com/embed/${dia.video}?autoplay=1&rel=0"
+            title="Bloom - The Paper Kites"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    `;
+    videoDia.hidden = false;
+} else {
+    videoDia.hidden = true;
+}
     
 // MOSTRAR FORMULARIO SOLO EN EL DÍA QUE LO TENGA
 const formularioDia = document.getElementById("formularioDia");
@@ -812,8 +848,11 @@ if (dia.formulario) {
 
 function cerrarModal() {
 
-    document.getElementById("modal").style.display =
-        "none";
+    document.getElementById("modal").style.display = "none";
+
+    // Detener cualquier video que se esté reproduciendo
+    document.getElementById("videoDia").innerHTML = "";
+    document.getElementById("videoDia").hidden = true;
 
 }
 
