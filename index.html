@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>31 días para nosotros ❤️</title>
+
+
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+     margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: #fff8ed;
+
+    background-image:
+        linear-gradient(rgba(10, 20, 25, 0.65), rgba(10, 20, 25, 0.75)),
+        url("fondo.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px 20px;
+}
+
+header h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    margin-bottom: 10px;
+    color: #ffe6a8;
+    text-shadow: 0 3px 12px #0005;
+}
+
+header p {
+    color: #f4d9d0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.subtitulo {
+    color: #f4c8a0;
+    font-style: italic;
+}
+
+.indicacion {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #e9c78b;
+    border-radius: 25px;
+    color: #ffe6a8;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.progreso {
+    width: min(400px, 85%);
+    margin: 20px auto;
+    background: #ffffff25;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progreso-interior {
+    width: 0%;
+    height: 100%;
+    background: #f5d38d;
+    transition: width .4s;
+}
+
+.texto-progreso {
+    font-size: 13px;
+    color: #f4d9d0;
+}
+
+.grid {
+    width: min(1000px, 94%);
+    margin: 25px auto 55px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.dia {
+    min-height: 125px;
+    border: 1px solid #e9c78b;
+    border-radius: 16px;
+
+    color: #fff2d4;
+
+    background: linear-gradient(
+        145deg, #9d303e, #5a172e
+    );
+
+    box-shadow: 0 7px 15px #0005;
+    cursor: pointer;
+    transition: .25s;
+    padding: 12px;
+    font-family: inherit;
+}
+
+.dia:not(:disabled):hover {
+    transform: translateY(-6px) scale(1.03);
+    background: linear-gradient(
+        145deg, #c04b52, #76233c
+    );
+}
+
+.dia .numero {
+    display: block;
+    font-size: 36px;
+    color: #ffe4a4;
+}
+
+.dia .simbolo {
+    font-size: 23px;
+}
+
+.dia.abierto {
+    background: linear-gradient(
+        145deg, #315d50, #203c39
+    );
+    border-color: #e9d7a8;
+}
+
+.dia:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    filter: grayscale(.4);
+}
+
+.dia:disabled:hover {
+    transform: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #f4d9d0;
+    line-height: 1.8;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: #000c;
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    /* La tarjeta debe comenzar arriba, no centrarse verticalmente. */
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.contenido {
+    position: relative;
+    width: min(550px, 100%);
+
+    background: linear-gradient(
+        145deg, #fff0d9, #f5d5ca
+    );
+
+    color: #512738;
+    padding: 35px 28px;
+    border-radius: 23px;
+    text-align: center;
+
+    box-shadow: 0 10px 50px #0008;
+    margin: 0 auto;
+    animation: aparecer .25s ease;
+}
+
+.contenido h2 {
+    color: #9d303e;
+    font-size: 27px;
+}
+
+.contenido p {
+    line-height: 1.8;
+    white-space: pre-line;
+    font-size: 17px;
+}
+
+.contenido img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 16px auto;
+}
+
+.cerrar {
+    position: absolute;
+    right: 16px;
+    top: 10px;
+
+    border: 0;
+    background: none;
+    color: #8b3142;
+
+    font-size: 29px;
+    cursor: pointer;
+}
+
+.tipo {
+    display: inline-block;
+    background: #a63d50;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.aviso-bloqueo {
+    color: #ffe6a8;
+    font-size: 14px;
+    text-align: center;
+    margin: 15px;
+}
+
+
+/* BOTÓN ESPECIAL DEL FORMULARIO DÍA 6 */
+.boton-recuerdos {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 14px 24px;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #a63d50, #76233c);
+    color: white;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    box-shadow: 0 5px 14px #0003;
+    transition: .25s;
+}
+
+.boton-recuerdos:hover {
+    transform: translateY(-3px);
+    background: #8b3142;
+}
+
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+    }
+
+    .dia {
+        min-height: 105px;
+    }
+
+    .dia .numero {
+        font-size: 29px;
+    }
+
+    .contenido {
+        padding: 32px 20px;
+    }
+}
+
+
+/* ============================= */
+/* POKÉMON DECORATIVOS LATERALES */
+/* ============================= */
+
+.pokemon-lateral {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: clamp(110px, 12vw, 175px);
+    height: 340px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pokemon-lateral img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(0 5px 12px #0008);
+}
+
+.pokemon-izquierda {
+    left: 2%;
+}
+
+.pokemon-derecha {
+    right: 2%;
+}
+
+/* En pantallas pequeñas se ocultan */
+@media (max-width: 1100px) {
+    .pokemon-lateral {
+        display: none;
+    }
+}
+
+/* REPRODUCTOR DE LA CANCIÓN */
+.video-dia {
+    width: 100%;
+    margin: 22px auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #0003;
+}
+
+.video-dia iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* ==========================================
+   ESCAPE ROOM - DIA 11
+========================================== */
+
+.escape-room {
+    margin: 22px auto 5px;
+    width: 100%;
+    text-align: left;
+    color: #512738;
+}
+
+.escape-header {
+    background: linear-gradient(145deg, #203d3a, #142b35);
+    color: #fff1cf;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #c49a5a;
+}
+
+.escape-header h3 {
+    color: #ffe3a0;
+    margin: 8px 0;
+    font-size: 22px;
+}
+
+.escape-header p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.escape-progress {
+    background: #ffffff30;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 7px;
+}
+
+.escape-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #f3cb78;
+    transition: width .5s;
+}
+
+.escape-progress-text {
+    font-size: 12px !important;
+    color: #ffe5ae;
+}
+
+.escape-room-scene {
+    background: linear-gradient(145deg, #344d4b, #1b303c);
+    border: 2px solid #b98b55;
+    border-radius: 16px;
+    padding: 17px;
+    margin-top: 15px;
+}
+
+.escape-room-scene > p {
+    color: #fff1d4;
+    text-align: center;
+    font-size: 14px;
+}
+
+.escape-objects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.escape-object {
+    background: linear-gradient(145deg, #9d4650, #632b40);
+    color: #fff4dc;
+    border: 1px solid #e8c68b;
+    border-radius: 12px;
+    padding: 13px 5px;
+    min-height: 100px;
+    font-family: inherit;
+    cursor: default;
+    text-align: center;
+    opacity: .65;
+    transition: .25s;
+}
+
+.escape-object.active {
+    opacity: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 13px #0005;
+}
+
+.escape-object.active:hover {
+    transform: translateY(-4px);
+    background: #b04e57;
+}
+
+.escape-object.solved {
+    background: linear-gradient(145deg, #47775b, #254d43);
+    opacity: 1;
+    border-color: #f2d99c;
+}
+
+.escape-object .object-icon {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.escape-object small {
+    display: block;
+    font-size: 11px;
+}
+
+.escape-challenge {
+    background: #fff7e9;
+    border: 2px solid #c99a61;
+    border-radius: 15px;
+    padding: 19px;
+    margin-top: 15px;
+    animation: aparecer .35s ease;
+}
+
+.escape-challenge h4 {
+    color: #96394b;
+    font-size: 19px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.escape-challenge p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.escape-riddle {
+    background: #f3e3d0;
+    border-left: 4px solid #b47b48;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.escape-hint {
+    background: #e9e1d3;
+    color: #624532;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.escape-input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 2px solid #c7a17c;
+    border-radius: 9px;
+    background: white;
+    color: #512738;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.escape-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: linear-gradient(145deg, #a33d50, #74283e);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.escape-button:hover {
+    filter: brightness(1.12);
+}
+
+.escape-hint-button {
+    background: #d8c39e;
+    color: #583b31;
+}
+
+.escape-feedback {
+    min-height: 25px;
+    font-size: 13px !important;
+    font-weight: bold;
+    text-align: center;
+}
+
+.escape-hidden {
+    display: none !important;
+}
+
+.escape-chest {
+    background: linear-gradient(145deg, #f9e5ac, #e6bd70);
+    border: 3px solid #ad7938;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    margin-top: 17px;
+    animation: aparecer .7s ease;
+    color: #633447;
+}
+
+.escape-chest .chest-icon {
+    font-size: 65px;
+    animation: tesoro 1.5s infinite alternate;
+}
+
+.escape-chest h3 {
+    color: #873347;
+}
+
+.escape-chest p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.escape-restart {
+    background: transparent;
+    color: #f5d9ac;
+    border: 1px solid #d6b77e;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 15px auto 0;
+    display: block;
+    cursor: pointer;
+}
+
+@keyframes tesoro {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@media(max-width: 420px) {
+    .escape-objects {
+        gap: 5px;
+    }
+
+    .escape-object {
+        padding: 10px 3px;
+        font-size: 12px;
+    }
+
+    .escape-object .object-icon {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    
+<!-- ESPEON: LADO IZQUIERDO -->
+<div class="pokemon-lateral pokemon-izquierda">
+    <img src="imagen1.gif" alt="Espeon">
+</div>
+
+<!-- UMBREON: LADO DERECHO -->
+<div class="pokemon-lateral pokemon-derecha">
+    <img src="imagen2.gif" alt="Umbreon">
+</div>
+
+
+    <h1>🎄 31 días para nosotros ❤️</h1>
+
+    <p>
+        Una pequeña aventura de diciembre para
+        <strong>ti Amor(Misa)</strong>
+    </p>
+
+    <p class="subtitulo">
+        31 sorpresas, 31 momentos,
+        una historia que seguimos escribiendo...
+    </p>
+
+    <div class="indicacion">
+        🔒 Una sorpresa nueva cada día
+    </div>
+
+    <div class="progreso">
+        <div class="progreso-interior" id="barra"></div>
+    </div>
+
+    <p class="texto-progreso" id="textoProgreso"></p>
+
+</header>
+
+<main class="grid" id="calendario"></main>
+
+<p class="aviso-bloqueo">
+    🎁 Las sorpresas futuras esperan su día especial.
+</p>
+
+<footer>
+
+    Hecho con amor por Verito ❤️ ❤️
+
+    <p>
+        Un día a la vez. Una aventura a la vez.
+    </p>
+
+</footer>
+
+<div class="modal" id="modal">
+
+    <div class="contenido">
+
+        <button
+            class="cerrar"
+            onclick="cerrarModal()">
+            ×
+        </button>
+
+        <span class="tipo" id="tipo"></span>
+
+        <h2 id="titulo"></h2>
+
+        <img id="imagen" hidden>
+
+        <p id="mensaje"></p>
+
+        
+<div id="juegoDia11" class="escape-room" hidden>
+
+    <div class="escape-header">
+        <div style="font-size:38px;">🗝️ 🔐 🏰</div>
+        <h3>EL MISTERIO DE LA HABITACIÓN SECRETA</h3>
+        <p>
+            Entrenador Misael, has encontrado una habitación
+            misteriosa. Tres objetos esconden las claves
+            para abrir el tesoro.
+        </p>
+        <p>
+            Examina cada objeto, resuelve sus acertijos
+            y consigue escapar.
+        </p>
+
+        <div class="escape-progress">
+            <div id="progresoJuego11" class="escape-progress-fill"></div>
+        </div>
+
+        <p id="textoJuego11" class="escape-progress-text">
+            0 de 3 desafíos completados
+        </p>
+    </div>
+
+    <div class="escape-room-scene">
+
+        <p>
+            🕯️ EXPLORA LA HABITACIÓN
+            <br>
+            Selecciona el objeto que está desbloqueado.
+        </p>
+
+        <div class="escape-objects">
+
+            <button id="objeto11_1"
+                class="escape-object active"
+                onclick="mostrarReto11(1)">
+                <span class="object-icon">🕰️</span>
+                EL RELOJ
+                <small id="estado11_1">Examinar</small>
+            </button>
+
+            <button id="objeto11_2"
+                class="escape-object"
+                onclick="mostrarReto11(2)"
+                disabled>
+                <span class="object-icon">📚</span>
+                LA BIBLIOTECA
+                <small id="estado11_2">Bloqueado</small>
+            </button>
+
+            <button id="objeto11_3"
+                class="escape-object"
+                onclick="mostrarReto11(3)"
+                disabled>
+                <span class="object-icon">🔴</span>
+                LA POKÉBOLA
+                <small id="estado11_3">Bloqueado</small>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- DESAFÍO 1 -->
+
+    <div id="reto11_1" class="escape-challenge">
+
+        <h4>🕰️ PRIMER DESAFÍO: El reloj detenido</h4>
+
+        <p>
+            Te acercas al reloj. Parece que lleva mucho
+            tiempo detenido. En su parte inferior encuentras
+            una inscripción:
+        </p>
+
+        <div class="escape-riddle">
+            Tengo dos agujas, pero no sé coser.
+            Doy vueltas durante todo el día,
+            pero nunca me canso de correr.
+            ¿Qué soy?
+        </div>
+
+        <p>
+            Introduce la palabra que abre el primer candado.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(1)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_1" class="escape-hint escape-hidden">
+            Puedes encontrarme en tu muñeca, en una pared
+            o incluso en tu teléfono. Sirvo para saber la hora.
+        </div>
+
+        <input id="respuesta11_1"
+            class="escape-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Escribe tu respuesta">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(1)">
+            🔓 DESBLOQUEAR
+        </button>
+
+        <p id="resultado11_1" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- DESAFÍO 2 -->
+
+    <div id="reto11_2" class="escape-challenge escape-hidden">
+
+        <h4>📚 SEGUNDO DESAFÍO: Los libros secretos</h4>
+
+        <p>
+            El reloj se ha abierto y detrás encuentras
+            una pequeña llave. Esta abre una biblioteca.
+            Hay una nota entre los libros:
+        </p>
+
+        <div class="escape-riddle">
+            En un estante hay 4 libros rojos,
+            3 libros azules y 5 libros verdes.
+
+            Si juntas todos los libros,
+            ¿cuántos hay en total?
+        </div>
+
+        <p>
+            El número que obtengas será la clave.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(2)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_2" class="escape-hint escape-hidden">
+            Suma los libros de los tres colores:
+            4 + 3 + 5.
+        </div>
+
+        <input id="respuesta11_2"
+            class="escape-input"
+            type="number"
+            inputmode="numeric"
+            placeholder="Introduce el número">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(2)">
+            🔓 DESBLOQUEAR
+        </button>
+
+        <p id="resultado11_2" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- DESAFÍO 3 -->
+
+    <div id="reto11_3" class="escape-challenge escape-hidden">
+
+        <h4>🔴 TERCER DESAFÍO: La Pokébola misteriosa</h4>
+
+        <p>
+            ¡La biblioteca escondía una Pokébola!
+            Al acercarte, escuchas un pequeño sonido.
+            Una voz misteriosa te pregunta:
+        </p>
+
+        <div class="escape-riddle">
+            Soy un Pokémon de tipo Normal.
+            Tengo varias evoluciones.
+            Dos de ellas son Espeon y Umbreon.
+
+            Mi nombre tiene cinco letras.
+            ¿Quién soy?
+        </div>
+
+        <p>
+            Escribe el nombre del Pokémon para abrir
+            el último candado.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(3)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_3" class="escape-hint escape-hidden">
+            Mi nombre empieza con E y termina con E.
+            ¡Seguro que conoces a este Pokémon!
+        </div>
+
+        <input id="respuesta11_3"
+            class="escape-input"
+            type="text"
+            autocomplete="off"
+            placeholder="¿Qué Pokémon soy?">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(3)">
+            ⚡ ABRIR POKÉBOLA
+        </button>
+
+        <p id="resultado11_3" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- RECOMPENSA -->
+
+    <div id="cofre11" class="escape-chest escape-hidden">
+
+        <div class="chest-icon">🎁</div>
+
+        <h3>¡TESORO DESBLOQUEADO!</h3>
+
+        <p>
+            🏆 ¡Felicidades, entrenador Misael!
+        </p>
+
+        <p>
+            Has superado los tres desafíos,
+            encontrado todas las claves
+            y abierto el cofre secreto.
+        </p>
+
+        <div style="font-size:40px;">❤️ 💋 ❤️</div>
+
+        <h3>Tu recompensa especial</h3>
+
+        <p>
+            No encontraste monedas ni objetos legendarios.
+            Encontraste algo que vale mucho más:
+            <strong>un abrazo enorme, muchos besos
+            y todo el cariño de tu Verito.</strong>
+        </p>
+
+        <p>
+            Gracias por jugar esta pequeña aventura.
+            Todavía nos quedan muchos niveles,
+            historias y momentos por descubrir juntos.
+        </p>
+
+        <p>
+            <strong>LOGRO DESBLOQUEADO:</strong>
+            Maestro de los acertijos.
+        </p>
+
+        <p>❤️ FIN DE LA MISIÓN ❤️</p>
+
+    </div>
+
+    <button class="escape-restart"
+        onclick="reiniciarJuegoDia11()">
+        ↻ Reiniciar aventura
+    </button>
+
+</div>
+
+        
+        <div id="videoDia" class="video-dia" hidden></div>
+
+        <div id="formularioDia" hidden></div>
+
+        <p>❤️ Con amor, para ti.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+// =====================================================
+// 5. CONFIGURACIÓN DEL CALENDARIO
+// =====================================================
+
+const dias = [
+    // ==================== DÍA 1 ====================
+    {
+            "titulo": "¡Comienza nuestra aventura!",
+            "mensaje": "Hoy comienza diciembre y no quería dejar pasar este mes sin preparar algo especial para ti. Esta será nuestra primera Navidad y Año Nuevo juntos, y no sabes cuánto me emociona poder compartir esta época contigo.Así que se me ocurrió hacer algo diferente: durante estos 31 días encontrarás pequeñas sorpresas, algunas palabras, recuerdos y detallitos que fui preparando pensando en ti. No sé si todos te sorprenderán, pero espero que cada uno consiga sacarte una sonrisa y recordarte lo mucho que te quiero.Sabes, a veces me pongo a pensar en lo curioso que fue encontrarnos y en cómo, sin tenerlo planeado, terminaste convirtiéndote en alguien tan especial para mí. Mi evento inesperado favorito. ❤️ Me hace mucha ilusión todo lo que todavía nos falta vivir, los momentos que nos esperan, las nuevas experiencias y hasta esas pequeñas cosas cotidianas que, cuando se comparten con alguien especial, terminan convirtiéndose en recuerdos bonitos.Quiero que disfrutes esta pequeña aventura tanto como yo disfruté preparándola. Y aunque son 31 sorpresas, espero que también sean 31 pequeños recordatorios de que me encanta tenerte en mi vida. Así que prepárate, porque esto apenas comienza. Te quiero muchísimo, Amor. ❤️Con mucho amor,Verito",
+            "tipo": "Inicio de aventura",
+            "imagen": "foto2.jpeg"
+    },
+    // ==================== DÍA 2 ====================
+    {
+            "titulo": "Algunas de mis razones favoritas",
+            "mensaje": "Día 2. Algunas de mis cosas favoritas de ti ❤️ Hay muchas cosas que me gustan de ti, y creo que algunas ni siquiera te imaginas cuánto, como tus ojitos de rayita los amo. Me encanta que contigo puedo ser yo misma, que no tenemos que aparentar nada ni comportarnos siempre como adultos responsables hahahaha. Me gusta que podamos hacer tonterías, equivocarnos cuando hablamos, decir cosas sin sentido, reírnos uno del otro y terminar riéndonos juntos. Me gusta que podamos ser un poquito niños cuando estamos juntos y que no tengamos que preocuparnos por eso. Me encanta tu mirada. Esos momentos en los que nos quedamos viendo fijamente y a veces ni siquiera necesitamos decir algo. Simplemente nos miramos y, no sé, hay algo de esos momentos que disfruto muchísimo. Me gusta sentirme segura contigo, saber que me procuras, que te preocupas por mí y que siempre encuentras alguna manera de hacerme sentir querida. Me gusta sentirme amada por ti y espero que tú también puedas sentir todo lo que te quiero, incluso cuando no te lo digo tantas veces como tú a mí. Porque quizás no siempre soy la más expresiva con las palabras, pero me gusta encontrar maneras de demostrártelo. Me encanta compartir contigo nuestras series, ver anime, ver Caoz con todo y nuestras ocurrencias, cocinar juntos, verte cocinar (que por cierto disfruto bastante) y, sobre todo, pasar tiempo a tu lado. Nunca siento que nos falte algo de qué hablar, siempre hay alguna historia, alguna tontería o algo nuevo que descubrir del otro. Y creo que eso es de mis cosas favoritas de nosotros: que podemos pasar mucho tiempo juntos y aun así siempre encuentro algo que disfruto de compartir contigo. Y hablando de cosas que todavía me hacen ilusión, hay una que quisiera contarte... Aunque nuestra historia ya tiene un comienzo, siento que esta nueva oportunidad también merece tener un momento especial. Cuando decidimos volver a intentarlo, simplemente hablamos de seguir adelante y darnos otra oportunidad. Y aunque me hizo muy feliz saber que queríamos continuar juntos, confieso que me habría encantado que existiera una nueva pregunta, un momento bonito que pudiéramos recordar como el inicio de esta etapa. No te lo digo como un reclamo ni porque necesite que hagas algo extraordinario. No tiene que ser una gran sorpresa, ni algo elaborado, ni mucho menos algo costoso. A veces los momentos más bonitos son también los más sencillos. Para mí, lo especial estaría en la intención, en la ilusión y en saber que ese momento nace de las ganas de elegirnos nuevamente. Me gustaría tener ese recuerdo contigo. Volver a escuchar esa pregunta, sonreír y poder guardar en mi memoria un comienzo bonito de esta etapa que estamos construyendo. No quiero que sientas que esto es algo que tienes que hacer o una tarea pendiente. Simplemente quería compartirte una de esas pequeñas cosas que todavía me hacen ilusión cuando pienso en nosotros. Porque, aunque ya tenemos una historia, todavía me emociona pensar en todo lo que nos falta por vivir, en las experiencias que nos esperan, las risas que nos faltan, las comidas que prepararemos juntos, las series que veremos y todos esos pequeños momentos que algún día recordaremos con una sonrisa. Y si algo tengo claro es que, entre todas las cosas bonitas que me gusta hacer, una de mis favoritas es simplemente compartir mi tiempo contigo. Te quiero muchísimo amor, También quiero que sepas que me gusta mucho la persona que eres. Para mí tienes un corazón muy bonito, y me encanta esa manera que tienes de preocuparte por los demás y ayudar cuando está en tus manos hacerlo. Quizás a veces tú mismo no te das cuenta de lo valioso que es eso, pero yo sí lo veo y lo admiro mucho de ti. Eres una persona increíble,y ojalá pudieras verte algunas veces con los ojos con los que yo te veo. Porque hay muchísimas cosas bonitas en ti, y quiero que sepas que yo también las encuentro y las valoro . Gracias por ser tú y por permitirme ser yo cuando estamos juntos. ❤️",
+         "tipo": "Mensaje romántico",
+            "imagen": "dia2.jpg"
+    },
+    // ==================== DÍA 3 ====================
+    {
+            "titulo": "Misión: hacerte sonreír hehehe",
+            "mensaje": "Tu misión de hoy es sencilla: Que hoy Sonrías. La recompensa consiste en un abrazo muy largo.¿Te acuerdas de este día? 😂 Creo que nunca voy a olvidar tu chancla y tu peculiar manera de caminar para intentar que no se terminara de romper. No sé qué fue más gracioso, verte caminar así o lo mucho que me reí. Son esos pequeños momentos, incluso los más absurdos, los que hacen que nuestros días juntos sean especiales. ❤️",
+            "tipo": "Misión cooperativa",
+            "imagen": "foto3.jpeg"
+    },
+    // ==================== DÍA 4 ====================
+    {
+            "titulo": "Desbloquea la siguiente Misión",
+            "mensaje": "Hoy tienes asignada la misión de buscar algo que escondí en tu casa,  Hay una sorpresa escondida para ti. Usa tus habilidades de detective y encuéntrala. ¡Buena suerte, amor! ❤️. PISTA: A veces me confunden con un adorno de fiesta, otras veces parezco una estrella que perdió su lugar en el cielo. Llevo muchos colores y tengo una silueta bastante peculiar. Me encuentro en ese rincón de la casa donde las conversaciones, las risas y los momentos juntos tienen su propio espacio. Una última pista para no hacerte recorrer de más: tu búsqueda comienza en el primer piso. ¿Podrás encontrarme, detective? ❤️",
+            "tipo": "Carta",
+            "imagen": "foto4.gif"
+    },
+    // ==================== DÍA 5 ====================
+    {
+            "titulo": "Has ascendido de Rango",
+            "mensaje": "🏆Misión Cumplida: Hacerte buscar por tu casa la carta y  sacarte una sonrisa, te tomo más de lo que imagine que eran 10 minutos máximo hehehe, aun así espero te hayas divertido buscándola. Hoy toca descansar, así que no tienes misiones pendientes. Solo disfruta tu día te lo mereces ayer fue un día pesado en el trabajo y recuerda lo mucho que te quiero.Recompensa: Un beso gigante cuando te vea 💋y una carta. Dificultad: Aparentemente muy alta.",
+            "tipo": "Achievement unlocked",
+            "imagen": "foto5.jpeg"
+    },
+    // ==================== DÍA 6 ====================
+    {
+    "titulo": "Un recuerdo para guardar",
+    "mensaje": "Hay algo que me he dado cuenta de que me encanta de nosotros: que no necesitamos hacer algo extraordinario para tener un día bonito. A mí me hacen feliz muchas cosas de ti. Cuando me llenas de halagos, cuando me llamas princesa, cuando acaricias mi cabello, cuando me das besitos en la frente o simplemente cuando te preocupas por mí y me preguntas si necesito algo. Son detalles que quizás para ti son pequeños, pero que yo guardo con muchísimo cariño. También me encantan nuestras tonterías, cuando comenzamos a bromear, a molestarnos y terminamos jugando como dos niños pequeños. Esos momentos en los que nuestras sonrisas dicen mucho más que cualquier palabra. Y ¿sabes qué? Me gustaría que nunca perdiéramos eso. Que sigamos encontrando motivos para reírnos, cuidarnos, sorprendernos y hacernos felices. Porque no solamente quiero recordar lo bonito que hemos vivido, también me emociona pensar en todas las cosas que todavía nos faltan por vivir. Hoy quiero invitarte a hacer algo conmigo: recordar un poquito, pero también imaginar lo que viene. ❤️",
+    "tipo": "Recuerdos",
+    "imagen": "foto6.jpeg",
+    "formulario": "https://docs.google.com/forms/d/e/1FAIpQLScP6ypXpkdeGnnp5thqnlX9uU6XizPutWnDB7q7UTadREh1qg/viewform?usp=publish-editor"
+    },
+    // ==================== DÍA 7 ====================
+    {
+            "titulo": "Si pudiéramos desaparecer un día...",
+            "mensaje": "Hoy tenemos una misión para dos jugadores: imagina que mañana podemos escaparnos a cualquier parte del mundo, sin preocuparnos por el dinero, el tiempo ni las responsabilidades. ¿A dónde me llevarías y qué sería lo primero que haríamos al llegar? No hay respuestas incorrectas ❤️, esperare tu mensaje con la respuesta.Buen día",
+            "tipo": "Interacción",
+            "imagen": "foto7.jpeg"
+    },
+    // ==================== DÍA 8 ====================
+    {
+            "titulo": "Una canción que me recordó a ti ❤️",
+            "mensaje": "Hoy te quiero compartir esta canción la cuál empecé a escuchar muy seguido desde que las cosas empezaron a ir bien y cada vez que la escuchaba era inevitable que me saliera una sonrisa imaginandonos. No sé si esta canción consiga expresar exactamente lo que siento, pero quería que la escucharas y supieras que, mientras la elegía, estaba pensando en ti. Espero que te guste, amor. ❤️",
+            "tipo": "Un pequeño regalo musical 🎵",
+            "imagen": "",
+            "video": "Pj-nernTMQU"
+    },
+    // ==================== DÍA 9 ====================
+    {
+            "titulo": "Ahora quiero conocer tu canción 🎵",
+            "mensaje": "Ayer yo quise compartir contigo una canción que me recuerda a nosotros, pero hoy quiero que sea tu turno. ❤️ Quiero conocer esa canción que, por alguna razón, te hace pensar en mí o en nosotros. No importa si es romántica, divertida o si simplemente te gusta mucho. Me gustaría escucharla y conocer qué te hizo elegirla. Hoy la música la pones tú, amor. 🎵",
+            "tipo": "Tu turno de compartir ❤️",
+            "imagen": "foto9.jpeg",
+            "formulario": "https://docs.google.com/forms/d/e/1FAIpQLSemFSfsBjLO47js0ERGXb2JccLqHw0_4Nxf-Utx1JpffHySKg/viewform?usp=publish-editor"
+
+    },
+    // ==================== DÍA 10 ====================
+    {
+             "titulo": "Una promesa pequeñita ❤️",
+             "mensaje": "Hoy quiero dejarte una promesa pequeñita. ❤️ Prometo seguir buscando maneras de hacerte sonreír, seguir escuchándote cuando quieras contarme algo, emocionarme con las cosas que te gustan y encontrar siempre algún motivo para hacer una tontería contigo. Prometo no dejar de disfrutar esas pequeñas cosas que hacen que estar juntos sea tan bonito: nuestras conversaciones, las bromas, cocinar, ver nuestras series, jugar y hasta esos momentos en los que simplemente estamos uno al lado del otro sin necesitar hacer nada extraordinario. No te prometo que todos los días serán perfectos, pero sí que quiero seguir aprendiendo de ti, conociéndote y construyendo momentos que algún día podamos recordar con mucho cariño. Porque si algo quiero es que nunca nos falten motivos para seguir sonriendo juntos. ❤️",
+             "tipo": "Una promesa de Verito ❤️",
+             "imagen": "foto10.jpg"
+    },
+    // ==================== DÍA 11 ====================
+    {
+            "titulo": "El misterio de la habitación secreta",
+            "mensaje": "¡Has recibido una misión especial, entrenador! Explora la habitación, resuelve sus tres desafíos y encuentra la clave para abrir el cofre secreto. Todas las pistas están aquí. No necesitas ayuda externa. ¡Buena suerte!",
+            "tipo": "ESCAPE ROOM 🎮",
+            "imagen": ""
+    },
+    // ==================== DÍA 12 ====================
+    {
+            "titulo": "Lo que admiro de ti",
+            "mensaje": "Admiro tus pasiones, tu entusiasmo y esa manera tan tuya de disfrutar lo que te gusta. Me encanta poder conocerte también a través de todas esas cosas que te hacen ser tú.",
+            "tipo": "Admiración",
+            "imagen": ""
+    },
+    // ==================== DÍA 13 ====================
+    {
+            "titulo": "Mensaje de tu entrenadora",
+            "mensaje": "¡Entrenador Misael! Tu siguiente desafío consiste en recibir un beso de tu entrenadora favorita. No se aceptan excusas. La recompensa es inmediata. 💋",
+            "tipo": "Pokémon",
+            "imagen": ""
+    },
+    // ==================== DÍA 14 ====================
+    {
+            "titulo": "Pausa para jugar",
+            "mensaje": "Hoy tienes permiso de dedicar un ratito a tu videojuego favorito. Pero recuerda que hay una jugadora que siempre estará feliz de compartir una partida contigo... aunque quizá no sea la mejor. 🎮",
+            "tipo": "Videojuegos",
+            "imagen": ""
+    },
+    // ==================== DÍA 15 ====================
+    {
+            "titulo": "¡Mitad de la aventura!",
+            "mensaje": "Ya llegamos a la mitad de diciembre. Y si tuviera que elegir nuevamente con quién compartir esta pequeña aventura, volvería a elegirte. Gracias por estos momentos.",
+            "tipo": "Mitad del camino",
+            "imagen": ""
+    },
+    // ==================== DÍA 16 ====================
+    {
+            "titulo": "Un día que quiero vivir contigo",
+            "mensaje": "Quiero que tengamos días espontáneos, planes inesperados, muchas risas y también tardes tranquilas. No necesito que todo sea extraordinario para disfrutarlo contigo.",
+            "tipo": "Sueños",
+            "imagen": ""
+    },
+    // ==================== DÍA 17 ====================
+    {
+            "titulo": "Cupón de abrazos",
+            "mensaje": "🎟️ CUPÓN ESPECIAL: válido por un abrazo largo, sin límite de duración. Se puede canjear en cualquier momento. No caduca. No transferible.",
+            "tipo": "Cupón",
+            "imagen": ""
+    },
+    // ==================== DÍA 18 ====================
+    {
+            "titulo": "Una pequeña confesión",
+            "mensaje": "A veces me cuesta encontrar las palabras exactas para expresar lo que siento, pero eso no significa que no haya muchísimo dentro de mí. Hay cosas que todavía estoy aprendiendo a decirte y quiero seguir haciéndolo contigo.",
+            "tipo": "Confesión",
+            "imagen": ""
+    },
+    // ==================== DÍA 19 ====================
+    {
+            "titulo": "Nuestro pequeño logro",
+            "mensaje": "🏆 LOGRO DESBLOQUEADO: Crear recuerdos que merecen quedarse. Recompensa: poder mirar atrás y sonreír por todo lo que hemos compartido.",
+            "tipo": "Achievement",
+            "imagen": ""
+    },
+    // ==================== DÍA 20 ====================
+    {
+            "titulo": "Dos jugadores, una aventura",
+            "mensaje": "Hoy quiero proponerte algo: elegir una actividad que nunca hayamos hecho juntos y convertirla en nuestra próxima misión. ¿Aceptas el desafío?",
+            "tipo": "Misión cooperativa",
+            "imagen": ""
+    },
+    // ==================== DÍA 21 ====================
+    {
+            "titulo": "Lo que significas para mí",
+            "mensaje": "Me gusta saber que entre tantas personas y tantos caminos, la vida nos permitió encontrarnos. No sé qué traerán todos los días que vienen, pero me emociona descubrirlos contigo.",
+            "tipo": "Carta",
+            "imagen": ""
+    },
+    // ==================== DÍA 22 ====================
+    {
+            "titulo": "Recompensa legendaria",
+            "mensaje": "¡Has encontrado un objeto legendario! ✨ Su poder consiste en recordarte que eres alguien muy especial para mí. Su efecto es permanente.",
+            "tipo": "Videojuegos",
+            "imagen": ""
+    },
+    // ==================== DÍA 23 ====================
+    {
+            "titulo": "Un deseo para nosotros",
+            "mensaje": "Deseo que nunca nos falten las ganas de elegirnos, de conversar, de reírnos y de seguir descubriendo nuevas versiones de nosotros mismos.",
+            "tipo": "Deseo",
+            "imagen": ""
+    },
+    // ==================== DÍA 24 ====================
+    {
+            "titulo": "Noche de Navidad",
+            "mensaje": "Feliz Navidad, mi amor. Espero que hoy recibas todo el cariño que mereces. Y entre todos los regalos de esta temporada, quiero que sepas que compartir momentos contigo es uno de los que más atesoro. 🎄❤️",
+            "tipo": "Navidad",
+            "imagen": ""
+    },
+    // ==================== DÍA 25 ====================
+    {
+            "titulo": "Mi regalo favorito",
+            "mensaje": "No siempre los regalos vienen envueltos. A veces llegan en forma de conversaciones, compañía, detalles y momentos que se quedan con nosotros. Gracias por ser parte de los míos.",
+            "tipo": "Regalo",
+            "imagen": ""
+    },
+    // ==================== DÍA 26 ====================
+    {
+            "titulo": "Nuevo nivel desbloqueado",
+            "mensaje": "¡Felicidades! Hemos llegado a una nueva etapa de nuestra aventura. No hay mapa que nos diga exactamente qué hacer, pero sí muchas cosas bonitas por descubrir.",
+            "tipo": "Videojuegos",
+            "imagen": ""
+    },
+    // ==================== DÍA 27 ====================
+    {
+            "titulo": "Nuestra próxima aventura",
+            "mensaje": "Quiero seguir haciendo planes contigo, incluso los más sencillos. Porque me emociona pensar en todas las historias que todavía no hemos vivido.",
+            "tipo": "Futuro",
+            "imagen": ""
+    },
+    // ==================== DÍA 28 ====================
+    {
+            "titulo": "Tres cosas que agradezco",
+            "mensaje": "Agradezco tu compañía, los detalles que tienes conmigo y la oportunidad de seguir construyendo algo bonito a tu lado. A veces lo más importante está en las cosas que parecen pequeñas.",
+            "tipo": "Gratitud",
+            "imagen": ""
+    },
+    // ==================== DÍA 29 ====================
+    {
+            "titulo": "La misión antes del final",
+            "mensaje": "Antes de terminar el año, quiero que hagamos algo: recordar nuestro momento favorito juntos y contarnos qué nos gustaría repetir el próximo año.",
+            "tipo": "Misión final",
+            "imagen": ""
+    },
+    // ==================== DÍA 30 ====================
+    {
+            "titulo": "Lo que deseo para nuestro futuro",
+            "mensaje": "Deseo que el año que viene nos encuentre con nuevas historias, más aprendizajes, aventuras, abrazos y muchas razones para sonreír. No espero que todo sea perfecto; quiero que sigamos disfrutando lo bonito y aprendiendo de lo demás, juntos.",
+            "tipo": "Carta de futuro",
+            "imagen": ""
+    },
+    // ==================== DÍA 31 ====================
+    {
+            "titulo": "¡El último nivel: nosotros! ❤️",
+            "mensaje": "Llegamos al último día de nuestra aventura. Y si algo quiero llevarme de este año es la alegría de haber compartido una parte de él contigo. Gracias por cada momento, cada sonrisa, cada detalle y cada recuerdo.\n\nNo sé cuántas aventuras nos esperan, pero sí sé que me emociona pensar en todas las que todavía podemos vivir.\n\nSi este calendario tuviera una última recompensa, sería esta: poder recibir el año nuevo a tu lado, darte un abrazo enorme y recordarte que me hace muy feliz compartir mi vida contigo.\n\n¡Feliz Año Nuevo, mi amor! Que este sea solamente el comienzo de muchísimas aventuras más.\n\nTe quiero. ❤️",
+            "tipo": "FINAL BOSS",
+            "imagen": ""
+    }
+];
+
+const bloquearFuturos = true;
+
+const anio = 2026;
+
+const calendario = document.getElementById("calendario");
+
+const hoy = new Date();
+
+// Fecha local de la computadora
+hoy.setHours(0, 0, 0, 0);
+
+// Comprobar que estamos dentro del periodo del calendario
+const inicio = new Date(anio, 11, 1);
+const final = new Date(anio, 11, 31);
+
+// =====================================================
+// 6. CREAR LAS 31 CASILLAS
+// =====================================================
+
+dias.forEach((dia, indice) => {
+
+    const numero = indice + 1;
+
+    const fecha = new Date(anio, 11, numero);
+
+    const disponible = fecha <= hoy;
+
+    const boton = document.createElement("button");
+
+    boton.className = "dia";
+
+    boton.innerHTML = `
+        <span class="simbolo">🎁</span>
+        <span class="numero">${numero}</span>
+        <span>${numero === 31 ? "Gran final" : "Sorpresa"}</span>
+    `;
+
+    // Bloquear todos los días futuros
+    if (bloquearFuturos && !disponible) {
+
+        boton.disabled = true;
+
+        boton.title =
+            "Esta sorpresa todavía no está disponible";
+
+        boton.innerHTML = `
+            <span class="simbolo">🔒</span>
+            <span class="numero">${numero}</span>
+            <span>Próximamente</span>
+        `;
+
+    }
+
+    // Comprobar nuevamente la fecha al hacer clic
+    boton.addEventListener("click", () => {
+
+        if (bloquearFuturos && fecha > new Date(
+            hoy.getFullYear(),
+            hoy.getMonth(),
+            hoy.getDate()
+        )) {
+            alert(
+                "🎁 ¡Todavía no! Esta sorpresa se desbloquea el " +
+                numero + " de diciembre."
+            );
+            return;
+        }
+
+        abrirDia(indice);
+
+        boton.classList.add("abierto");
+
+    });
+
+    calendario.appendChild(boton);
+
+});
+
+// =====================================================
+// 7. ABRIR UNA SORPRESA
+// =====================================================
+
+function abrirDia(indice) {
+
+    const dia = dias[indice];
+
+    const numero = indice + 1;
+
+    const fecha = new Date(anio, 11, numero);
+
+    const ahora = new Date();
+
+    ahora.setHours(0, 0, 0, 0);
+
+    // Protección adicional
+    if (bloquearFuturos && fecha > ahora) {
+
+        alert(
+            "🔒 ¡Sorpresa bloqueada! Vuelve el día " +
+            numero + " de diciembre."
+        );
+
+        return;
+    }
+
+    document.getElementById("titulo").textContent =
+        dia.titulo;
+
+    document.getElementById("mensaje").textContent =
+        dia.mensaje;
+
+    const esDia11 = (indice + 1) === 11;
+
+document.getElementById("mensaje").hidden = esDia11;
+
+document.getElementById("juegoDia11").hidden = !esDia11;
+
+if (esDia11) {
+    actualizarJuego11();
+}
+
+    // MOSTRAR VIDEO CUANDO EL DÍA TENGA UNA CANCIÓN
+const videoDia = document.getElementById("videoDia");
+
+videoDia.innerHTML = "";
+
+if (dia.video) {
+    videoDia.innerHTML = `
+        <iframe
+            src="https://www.youtube.com/embed/${dia.video}?autoplay=1&rel=0"
+            title="Bloom - The Paper Kites"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    `;
+    videoDia.hidden = false;
+} else {
+    videoDia.hidden = true;
+}
+    
+// MOSTRAR FORMULARIO SOLO EN EL DÍA QUE LO TENGA
+const formularioDia = document.getElementById("formularioDia");
+
+formularioDia.innerHTML = "";
+
+if (dia.formulario) {
+    const botonFormulario = document.createElement("a");
+
+    botonFormulario.href = dia.formulario;
+    botonFormulario.target = "_blank";
+    botonFormulario.rel = "noopener noreferrer";
+    botonFormulario.className = "boton-recuerdos";
+
+    botonFormulario.textContent =
+        "♡ 🎵 Compartir mi canción 🎵 ♡";
+
+    formularioDia.appendChild(botonFormulario);
+    formularioDia.hidden = false;
+
+} else {
+    formularioDia.hidden = true;
+}
+
+
+    document.getElementById("tipo").textContent =
+        dia.tipo;
+
+    const imagen = document.getElementById("imagen");
+
+    if (dia.imagen) {
+
+        imagen.src = dia.imagen;
+        imagen.hidden = false;
+
+        imagen.onerror = () => {
+            imagen.hidden = true;
+        };
+
+    } else {
+
+        imagen.hidden = true;
+
+    }
+
+    const modal = document.getElementById("modal");
+    modal.style.display = "flex";
+    // Cada sorpresa se abre desde el principio, mostrando tipo y título.
+    modal.scrollTop = 0;
+
+}
+
+
+/* ==========================================
+   ESCAPE ROOM - DIA 11
+========================================== */
+
+const claveGuardado11 = "escapeRoomMisaelDia11_v2";
+
+function cargarProgreso11() {
+    try {
+        const guardado = JSON.parse(
+            localStorage.getItem(claveGuardado11)
+        );
+
+        if (
+            guardado &&
+            Number.isInteger(guardado.nivel) &&
+            guardado.nivel >= 0 &&
+            guardado.nivel <= 3
+        ) {
+            return guardado;
+        }
+    } catch (error) {
+        console.warn("No se pudo recuperar el progreso.");
+    }
+
+    return { nivel: 0 };
+}
+
+let progreso11 = cargarProgreso11();
+
+function guardarProgreso11() {
+    try {
+        localStorage.setItem(
+            claveGuardado11,
+            JSON.stringify(progreso11)
+        );
+    } catch (error) {
+        console.warn("No se pudo guardar el progreso.");
+    }
+}
+
+function actualizarJuego11() {
+
+    const nivel = progreso11.nivel;
+
+    document.getElementById("progresoJuego11").style.width =
+        (nivel / 3 * 100) + "%";
+
+    document.getElementById("textoJuego11").textContent =
+        nivel + " de 3 desafíos completados";
+
+    // Actualizar objetos de la habitación
+
+    for (let i = 1; i <= 3; i++) {
+
+        const objeto = document.getElementById("objeto11_" + i);
+        const estado = document.getElementById("estado11_" + i);
+        const reto = document.getElementById("reto11_" + i);
+
+        const completado = nivel >= i;
+        const disponible = nivel === i - 1;
+
+        objeto.disabled = !disponible;
+        objeto.classList.toggle("active", disponible);
+        objeto.classList.toggle("solved", completado);
+
+        estado.textContent = completado
+            ? "✓ Resuelto"
+            : disponible
+                ? "Examinar"
+                : "Bloqueado";
+
+        reto.classList.toggle(
+            "escape-hidden",
+            !disponible
+        );
+
+    }
+
+    // Mostrar el cofre cuando termina los tres retos
+
+    document.getElementById("cofre11").classList.toggle(
+        "escape-hidden",
+        nivel !== 3
+    );
+
+}
+
+function mostrarReto11(numero) {
+
+    if (numero !== progreso11.nivel + 1) {
+        return;
+    }
+
+    actualizarJuego11();
+
+    document.getElementById(
+        "reto11_" + numero
+    ).scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function mostrarPista11(numero) {
+
+    const pista = document.getElementById(
+        "pista11_" + numero
+    );
+
+    pista.classList.toggle("escape-hidden");
+
+}
+
+function normalizarRespuesta11(texto) {
+
+    return texto
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+}
+
+function resolverRetoDia11(numero) {
+
+    if (numero !== progreso11.nivel + 1) {
+        return;
+    }
+
+    const respuestas = {
+        1: ["reloj"],
+        2: ["12"],
+        3: ["eevee"]
+    };
+
+    const campo = document.getElementById(
+        "respuesta11_" + numero
+    );
+
+    const resultado = document.getElementById(
+        "resultado11_" + numero
+    );
+
+    const respuesta = normalizarRespuesta11(
+        campo.value
+    );
+
+    if (!respuesta) {
+
+        resultado.textContent =
+            "✏️ Primero debes escribir una respuesta.";
+
+        return;
+    }
+
+    if (respuestas[numero].includes(respuesta)) {
+
+        resultado.textContent =
+            "✨ ¡Respuesta correcta! Has desbloqueado el objeto.";
+
+        progreso11.nivel = numero;
+
+        guardarProgreso11();
+
+        actualizarJuego11();
+
+        if (numero < 3) {
+
+            setTimeout(() => {
+
+                const siguiente = document.getElementById(
+                    "objeto11_" + (numero + 1)
+                );
+
+                siguiente.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 400);
+
+        } else {
+
+            setTimeout(() => {
+
+                document.getElementById("cofre11").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 400);
+
+        }
+
+    } else {
+
+        resultado.textContent =
+            "❌ Esa no es la respuesta. ¡Observa bien las pistas!";
+
+    }
+
+}
+
+function reiniciarJuegoDia11() {
+
+    progreso11 = { nivel: 0 };
+
+    guardarProgreso11();
+
+    for (let i = 1; i <= 3; i++) {
+
+        document.getElementById(
+            "respuesta11_" + i
+        ).value = "";
+
+        document.getElementById(
+            "resultado11_" + i
+        ).textContent = "";
+
+        document.getElementById(
+            "pista11_" + i
+        ).classList.add("escape-hidden");
+
+    }
+
+    actualizarJuego11();
+
+    document.getElementById("juegoDia11").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// Permitir resolver cada acertijo con la tecla Enter
+
+for (let i = 1; i <= 3; i++) {
+
+    document.getElementById(
+        "respuesta11_" + i
+    ).addEventListener("keydown", (evento) => {
+
+        if (evento.key === "Enter") {
+            resolverRetoDia11(i);
+        }
+
+    });
+
+}
+
+// Preparar el juego al cargar la página
+
+actualizarJuego11();
+
+
+// =====================================================
+// 8. CERRAR LA SORPRESA
+// =====================================================
+
+function cerrarModal() {
+
+    document.getElementById("modal").style.display = "none";
+
+    // Detener cualquier video que se esté reproduciendo
+    document.getElementById("videoDia").innerHTML = "";
+    document.getElementById("videoDia").hidden = true;
+
+}
+
+document.getElementById("modal").addEventListener(
+    "click",
+    (evento) => {
+
+        if (evento.target.id === "modal") {
+            cerrarModal();
+        }
+
+    }
+);
+
+// Cerrar con tecla Escape
+document.addEventListener("keydown", (evento) => {
+
+    if (evento.key === "Escape") {
+        cerrarModal();
+    }
+
+});
+
+// =====================================================
+// 9. ACTUALIZAR BARRA DE PROGRESO
+// =====================================================
+
+function actualizarProgreso() {
+
+    let disponibles = 0;
+
+    dias.forEach((dia, indice) => {
+
+        const fecha = new Date(anio, 11, indice + 1);
+
+        if (fecha <= hoy) {
+            disponibles++;
+        }
+
+    });
+
+    const porcentaje = (disponibles / 31) * 100;
+
+    document.getElementById("barra").style.width =
+        porcentaje + "%";
+
+    document.getElementById("textoProgreso").textContent =
+        disponibles + " de 31 sorpresas disponibles ❤️";
+
+}
+
+actualizarProgreso();
+
+</script>
+
+</body>
+</html>
