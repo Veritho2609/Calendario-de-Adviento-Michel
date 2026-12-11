@@ -348,6 +348,266 @@ footer {
     height: 100%;
     border: 0;
 }
+
+
+/* ==========================================
+   ESCAPE ROOM - DIA 11
+========================================== */
+
+.escape-room {
+    margin: 22px auto 5px;
+    width: 100%;
+    text-align: left;
+    color: #512738;
+}
+
+.escape-header {
+    background: linear-gradient(145deg, #203d3a, #142b35);
+    color: #fff1cf;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #c49a5a;
+}
+
+.escape-header h3 {
+    color: #ffe3a0;
+    margin: 8px 0;
+    font-size: 22px;
+}
+
+.escape-header p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.escape-progress {
+    background: #ffffff30;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 7px;
+}
+
+.escape-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #f3cb78;
+    transition: width .5s;
+}
+
+.escape-progress-text {
+    font-size: 12px !important;
+    color: #ffe5ae;
+}
+
+.escape-room-scene {
+    background: linear-gradient(145deg, #344d4b, #1b303c);
+    border: 2px solid #b98b55;
+    border-radius: 16px;
+    padding: 17px;
+    margin-top: 15px;
+}
+
+.escape-room-scene > p {
+    color: #fff1d4;
+    text-align: center;
+    font-size: 14px;
+}
+
+.escape-objects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.escape-object {
+    background: linear-gradient(145deg, #9d4650, #632b40);
+    color: #fff4dc;
+    border: 1px solid #e8c68b;
+    border-radius: 12px;
+    padding: 13px 5px;
+    min-height: 100px;
+    font-family: inherit;
+    cursor: default;
+    text-align: center;
+    opacity: .65;
+    transition: .25s;
+}
+
+.escape-object.active {
+    opacity: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 13px #0005;
+}
+
+.escape-object.active:hover {
+    transform: translateY(-4px);
+    background: #b04e57;
+}
+
+.escape-object.solved {
+    background: linear-gradient(145deg, #47775b, #254d43);
+    opacity: 1;
+    border-color: #f2d99c;
+}
+
+.escape-object .object-icon {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.escape-object small {
+    display: block;
+    font-size: 11px;
+}
+
+.escape-challenge {
+    background: #fff7e9;
+    border: 2px solid #c99a61;
+    border-radius: 15px;
+    padding: 19px;
+    margin-top: 15px;
+    animation: aparecer .35s ease;
+}
+
+.escape-challenge h4 {
+    color: #96394b;
+    font-size: 19px;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.escape-challenge p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.escape-riddle {
+    background: #f3e3d0;
+    border-left: 4px solid #b47b48;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.escape-hint {
+    background: #e9e1d3;
+    color: #624532;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.escape-input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 2px solid #c7a17c;
+    border-radius: 9px;
+    background: white;
+    color: #512738;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.escape-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: linear-gradient(145deg, #a33d50, #74283e);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.escape-button:hover {
+    filter: brightness(1.12);
+}
+
+.escape-hint-button {
+    background: #d8c39e;
+    color: #583b31;
+}
+
+.escape-feedback {
+    min-height: 25px;
+    font-size: 13px !important;
+    font-weight: bold;
+    text-align: center;
+}
+
+.escape-hidden {
+    display: none !important;
+}
+
+.escape-chest {
+    background: linear-gradient(145deg, #f9e5ac, #e6bd70);
+    border: 3px solid #ad7938;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    margin-top: 17px;
+    animation: aparecer .7s ease;
+    color: #633447;
+}
+
+.escape-chest .chest-icon {
+    font-size: 65px;
+    animation: tesoro 1.5s infinite alternate;
+}
+
+.escape-chest h3 {
+    color: #873347;
+}
+
+.escape-chest p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.escape-restart {
+    background: transparent;
+    color: #f5d9ac;
+    border: 1px solid #d6b77e;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 15px auto 0;
+    display: block;
+    cursor: pointer;
+}
+
+@keyframes tesoro {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+}
+
+@media(max-width: 420px) {
+    .escape-objects {
+        gap: 5px;
+    }
+
+    .escape-object {
+        padding: 10px 3px;
+        font-size: 12px;
+    }
+
+    .escape-object .object-icon {
+        font-size: 25px;
+    }
+}
+
 </style>
 </head>
 
@@ -423,6 +683,269 @@ footer {
         <img id="imagen" hidden>
 
         <p id="mensaje"></p>
+
+        
+<div id="juegoDia11" class="escape-room" hidden>
+
+    <div class="escape-header">
+        <div style="font-size:38px;">🗝️ 🔐 🏰</div>
+        <h3>EL MISTERIO DE LA HABITACIÓN SECRETA</h3>
+        <p>
+            Entrenador Misael, has encontrado una habitación
+            misteriosa. Tres objetos esconden las claves
+            para abrir el tesoro.
+        </p>
+        <p>
+            Examina cada objeto, resuelve sus acertijos
+            y consigue escapar.
+        </p>
+
+        <div class="escape-progress">
+            <div id="progresoJuego11" class="escape-progress-fill"></div>
+        </div>
+
+        <p id="textoJuego11" class="escape-progress-text">
+            0 de 3 desafíos completados
+        </p>
+    </div>
+
+    <div class="escape-room-scene">
+
+        <p>
+            🕯️ EXPLORA LA HABITACIÓN
+            <br>
+            Selecciona el objeto que está desbloqueado.
+        </p>
+
+        <div class="escape-objects">
+
+            <button id="objeto11_1"
+                class="escape-object active"
+                onclick="mostrarReto11(1)">
+                <span class="object-icon">🕰️</span>
+                EL RELOJ
+                <small id="estado11_1">Examinar</small>
+            </button>
+
+            <button id="objeto11_2"
+                class="escape-object"
+                disabled>
+                <span class="object-icon">📚</span>
+                LA BIBLIOTECA
+                <small id="estado11_2">Bloqueado</small>
+            </button>
+
+            <button id="objeto11_3"
+                class="escape-object"
+                disabled>
+                <span class="object-icon">🔴</span>
+                LA POKÉBOLA
+                <small id="estado11_3">Bloqueado</small>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- DESAFÍO 1 -->
+
+    <div id="reto11_1" class="escape-challenge">
+
+        <h4>🕰️ PRIMER DESAFÍO: El reloj detenido</h4>
+
+        <p>
+            Te acercas al reloj. Parece que lleva mucho
+            tiempo detenido. En su parte inferior encuentras
+            una inscripción:
+        </p>
+
+        <div class="escape-riddle">
+            Tengo dos agujas, pero no sé coser.
+            Doy vueltas durante todo el día,
+            pero nunca me canso de correr.
+            ¿Qué soy?
+        </div>
+
+        <p>
+            Introduce la palabra que abre el primer candado.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(1)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_1" class="escape-hint escape-hidden">
+            Puedes encontrarme en tu muñeca, en una pared
+            o incluso en tu teléfono. Sirvo para saber la hora.
+        </div>
+
+        <input id="respuesta11_1"
+            class="escape-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Escribe tu respuesta">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(1)">
+            🔓 DESBLOQUEAR
+        </button>
+
+        <p id="resultado11_1" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- DESAFÍO 2 -->
+
+    <div id="reto11_2" class="escape-challenge escape-hidden">
+
+        <h4>📚 SEGUNDO DESAFÍO: Los libros secretos</h4>
+
+        <p>
+            El reloj se ha abierto y detrás encuentras
+            una pequeña llave. Esta abre una biblioteca.
+            Hay una nota entre los libros:
+        </p>
+
+        <div class="escape-riddle">
+            En un estante hay 4 libros rojos,
+            3 libros azules y 5 libros verdes.
+
+            Si juntas todos los libros,
+            ¿cuántos hay en total?
+        </div>
+
+        <p>
+            El número que obtengas será la clave.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(2)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_2" class="escape-hint escape-hidden">
+            Suma los libros de los tres colores:
+            4 + 3 + 5.
+        </div>
+
+        <input id="respuesta11_2"
+            class="escape-input"
+            type="number"
+            inputmode="numeric"
+            placeholder="Introduce el número">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(2)">
+            🔓 DESBLOQUEAR
+        </button>
+
+        <p id="resultado11_2" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- DESAFÍO 3 -->
+
+    <div id="reto11_3" class="escape-challenge escape-hidden">
+
+        <h4>🔴 TERCER DESAFÍO: La Pokébola misteriosa</h4>
+
+        <p>
+            ¡La biblioteca escondía una Pokébola!
+            Al acercarte, escuchas un pequeño sonido.
+            Una voz misteriosa te pregunta:
+        </p>
+
+        <div class="escape-riddle">
+            Soy un Pokémon de tipo Normal.
+            Tengo varias evoluciones.
+            Dos de ellas son Espeon y Umbreon.
+
+            Mi nombre tiene cinco letras.
+            ¿Quién soy?
+        </div>
+
+        <p>
+            Escribe el nombre del Pokémon para abrir
+            el último candado.
+        </p>
+
+        <button class="escape-button escape-hint-button"
+            onclick="mostrarPista11(3)">
+            💡 Necesito una pista
+        </button>
+
+        <div id="pista11_3" class="escape-hint escape-hidden">
+            Mi nombre empieza con E y termina con E.
+            ¡Seguro que conoces a este Pokémon!
+        </div>
+
+        <input id="respuesta11_3"
+            class="escape-input"
+            type="text"
+            autocomplete="off"
+            placeholder="¿Qué Pokémon soy?">
+
+        <button class="escape-button"
+            onclick="resolverRetoDia11(3)">
+            ⚡ ABRIR POKÉBOLA
+        </button>
+
+        <p id="resultado11_3" class="escape-feedback"></p>
+
+    </div>
+
+    <!-- RECOMPENSA -->
+
+    <div id="cofre11" class="escape-chest escape-hidden">
+
+        <div class="chest-icon">🎁</div>
+
+        <h3>¡TESORO DESBLOQUEADO!</h3>
+
+        <p>
+            🏆 ¡Felicidades, entrenador Misael!
+        </p>
+
+        <p>
+            Has superado los tres desafíos,
+            encontrado todas las claves
+            y abierto el cofre secreto.
+        </p>
+
+        <div style="font-size:40px;">❤️ 💋 ❤️</div>
+
+        <h3>Tu recompensa especial</h3>
+
+        <p>
+            No encontraste monedas ni objetos legendarios.
+            Encontraste algo que vale mucho más:
+            <strong>un abrazo enorme, muchos besos
+            y todo el cariño de tu Verito.</strong>
+        </p>
+
+        <p>
+            Gracias por jugar esta pequeña aventura.
+            Todavía nos quedan muchos niveles,
+            historias y momentos por descubrir juntos.
+        </p>
+
+        <p>
+            <strong>LOGRO DESBLOQUEADO:</strong>
+            Maestro de los acertijos.
+        </p>
+
+        <p>❤️ FIN DE LA MISIÓN ❤️</p>
+
+    </div>
+
+    <button class="escape-restart"
+        onclick="reiniciarJuegoDia11()">
+        ↻ Reiniciar aventura
+    </button>
+
+</div>
+
         
         <div id="videoDia" class="video-dia" hidden></div>
 
@@ -517,9 +1040,9 @@ const dias = [
     },
     // ==================== DÍA 11 ====================
     {
-            "titulo": "Misión cooperativa",
-            "mensaje": "Objetivo: organizar una cita juntos. Reglas: disfrutar, reírnos mucho y dejar que el tiempo pase sin estar pendientes del reloj. Recompensa: un recuerdo más para nuestra colección.",
-            "tipo": "Misión",
+            "titulo": "El misterio de la habitación secreta",
+            "mensaje": "¡Has recibido una misión especial, entrenador! Explora la habitación, resuelve sus tres desafíos y encuentra la clave para abrir el cofre secreto. Todas las pistas están aquí. No necesitas ayuda externa. ¡Buena suerte!",
+            "tipo": "ESCAPE ROOM 🎮",
             "imagen": ""
     },
     // ==================== DÍA 12 ====================
@@ -775,6 +1298,16 @@ function abrirDia(indice) {
     document.getElementById("mensaje").textContent =
         dia.mensaje;
 
+    const esDia11 = (indice + 1) === 11;
+
+document.getElementById("mensaje").hidden = esDia11;
+
+document.getElementById("juegoDia11").hidden = !esDia11;
+
+if (esDia11) {
+    actualizarJuego11();
+}
+
     // MOSTRAR VIDEO CUANDO EL DÍA TENGA UNA CANCIÓN
 const videoDia = document.getElementById("videoDia");
 
@@ -844,6 +1377,263 @@ if (dia.formulario) {
     modal.scrollTop = 0;
 
 }
+
+
+/* ==========================================
+   ESCAPE ROOM - DIA 11
+========================================== */
+
+const claveGuardado11 = "escapeRoomMisaelDia11_v2";
+
+function cargarProgreso11() {
+    try {
+        const guardado = JSON.parse(
+            localStorage.getItem(claveGuardado11)
+        );
+
+        if (
+            guardado &&
+            Number.isInteger(guardado.nivel) &&
+            guardado.nivel >= 0 &&
+            guardado.nivel <= 3
+        ) {
+            return guardado;
+        }
+    } catch (error) {
+        console.warn("No se pudo recuperar el progreso.");
+    }
+
+    return { nivel: 0 };
+}
+
+let progreso11 = cargarProgreso11();
+
+function guardarProgreso11() {
+    try {
+        localStorage.setItem(
+            claveGuardado11,
+            JSON.stringify(progreso11)
+        );
+    } catch (error) {
+        console.warn("No se pudo guardar el progreso.");
+    }
+}
+
+function actualizarJuego11() {
+
+    const nivel = progreso11.nivel;
+
+    document.getElementById("progresoJuego11").style.width =
+        (nivel / 3 * 100) + "%";
+
+    document.getElementById("textoJuego11").textContent =
+        nivel + " de 3 desafíos completados";
+
+    // Actualizar objetos de la habitación
+
+    for (let i = 1; i <= 3; i++) {
+
+        const objeto = document.getElementById("objeto11_" + i);
+        const estado = document.getElementById("estado11_" + i);
+        const reto = document.getElementById("reto11_" + i);
+
+        const completado = nivel >= i;
+        const disponible = nivel === i - 1;
+
+        objeto.disabled = !disponible;
+        objeto.classList.toggle("active", disponible);
+        objeto.classList.toggle("solved", completado);
+
+        estado.textContent = completado
+            ? "✓ Resuelto"
+            : disponible
+                ? "Examinar"
+                : "Bloqueado";
+
+        reto.classList.toggle(
+            "escape-hidden",
+            !disponible
+        );
+
+    }
+
+    // Mostrar el cofre cuando termina los tres retos
+
+    document.getElementById("cofre11").classList.toggle(
+        "escape-hidden",
+        nivel !== 3
+    );
+
+}
+
+function mostrarReto11(numero) {
+
+    if (numero !== progreso11.nivel + 1) {
+        return;
+    }
+
+    actualizarJuego11();
+
+    document.getElementById(
+        "reto11_" + numero
+    ).scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function mostrarPista11(numero) {
+
+    const pista = document.getElementById(
+        "pista11_" + numero
+    );
+
+    pista.classList.toggle("escape-hidden");
+
+}
+
+function normalizarRespuesta11(texto) {
+
+    return texto
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+}
+
+function resolverRetoDia11(numero) {
+
+    if (numero !== progreso11.nivel + 1) {
+        return;
+    }
+
+    const respuestas = {
+        1: ["reloj"],
+        2: ["12"],
+        3: ["eevee"]
+    };
+
+    const campo = document.getElementById(
+        "respuesta11_" + numero
+    );
+
+    const resultado = document.getElementById(
+        "resultado11_" + numero
+    );
+
+    const respuesta = normalizarRespuesta11(
+        campo.value
+    );
+
+    if (!respuesta) {
+
+        resultado.textContent =
+            "✏️ Primero debes escribir una respuesta.";
+
+        return;
+    }
+
+    if (respuestas[numero].includes(respuesta)) {
+
+        resultado.textContent =
+            "✨ ¡Respuesta correcta! Has desbloqueado el objeto.";
+
+        progreso11.nivel = numero;
+
+        guardarProgreso11();
+
+        actualizarJuego11();
+
+        if (numero < 3) {
+
+            setTimeout(() => {
+
+                const siguiente = document.getElementById(
+                    "objeto11_" + (numero + 1)
+                );
+
+                siguiente.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 400);
+
+        } else {
+
+            setTimeout(() => {
+
+                document.getElementById("cofre11").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 400);
+
+        }
+
+    } else {
+
+        resultado.textContent =
+            "❌ Esa no es la respuesta. ¡Observa bien las pistas!";
+
+    }
+
+}
+
+function reiniciarJuegoDia11() {
+
+    progreso11 = { nivel: 0 };
+
+    guardarProgreso11();
+
+    for (let i = 1; i <= 3; i++) {
+
+        document.getElementById(
+            "respuesta11_" + i
+        ).value = "";
+
+        document.getElementById(
+            "resultado11_" + i
+        ).textContent = "";
+
+        document.getElementById(
+            "pista11_" + i
+        ).classList.add("escape-hidden");
+
+    }
+
+    actualizarJuego11();
+
+    document.getElementById("juegoDia11").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+// Permitir resolver cada acertijo con la tecla Enter
+
+for (let i = 1; i <= 3; i++) {
+
+    document.getElementById(
+        "respuesta11_" + i
+    ).addEventListener("keydown", (evento) => {
+
+        if (evento.key === "Enter") {
+            resolverRetoDia11(i);
+        }
+
+    });
+
+}
+
+// Preparar el juego al cargar la página
+
+actualizarJuego11();
+
 
 // =====================================================
 // 8. CERRAR LA SORPRESA
