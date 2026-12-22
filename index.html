@@ -620,6 +620,180 @@ footer {
     }
 }
 
+
+
+/* ======================================
+   ESTILOS - MISIÓN AMOR DÍA 22
+====================================== */
+
+.mision-amor22 {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 12px 4px;
+    color: inherit;
+}
+
+.mision-amor22 h2 {
+    font-size: 1.35rem;
+    margin: 18px 0;
+    color: #d94b63;
+}
+
+.progreso-amor22 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #b88a38;
+    margin-bottom: 9px;
+}
+
+.barras-amor22 {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+.barra-amor22 {
+    flex: 1;
+    height: 7px;
+    border-radius: 20px;
+    background: #dedede;
+}
+
+.barra-amor22.activa {
+    background: #d94b63;
+}
+
+.historia-amor22 {
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
+    margin: 15px 0;
+}
+
+.pregunta-amor22 {
+    background: rgba(217, 75, 99, 0.09);
+    border-left: 4px solid #d94b63;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 20px 0 12px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.instruccion-amor22 {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #b88a38;
+    margin: 12px 0;
+}
+
+.entrada-amor22 {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 2px solid #d9a0aa;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+}
+
+.entrada-amor22:focus {
+    border-color: #d94b63;
+    box-shadow: 0 0 0 3px rgba(217, 75, 99, 0.12);
+}
+
+.boton-amor22 {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #b82f4b;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.boton-amor22:hover {
+    background: #96243c;
+    transform: scale(1.02);
+}
+
+.feedback-amor22 {
+    min-height: 24px;
+    font-weight: bold;
+    margin-top: 14px;
+    line-height: 1.5;
+}
+
+.feedback-amor22.correcto {
+    color: #258b5c;
+}
+
+.feedback-amor22.incorrecto {
+    color: #d94b63;
+}
+
+.letras-amor22 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #d94b63;
+    margin: 25px 0;
+    padding: 18px 5px;
+    border: 2px dashed #d9a0aa;
+    border-radius: 12px;
+}
+
+.recompensa-amor22 {
+    padding-top: 20px;
+}
+
+.corazon-amor22 {
+    font-size: 3.5rem;
+    animation: latidoAmor22 1.2s infinite;
+}
+
+.palabra-final-amor22 {
+    font-size: 2.7rem;
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #d94b63;
+    margin: 15px 0 25px;
+}
+
+.premio-amor22 {
+    background: rgba(217, 75, 99, 0.09);
+    border: 2px dashed #d94b63;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 24px;
+}
+
+.premio-amor22 h3 {
+    color: #d94b63;
+    margin-top: 0;
+}
+
+.premio-amor22 p {
+    line-height: 1.7;
+}
+
+@keyframes latidoAmor22 {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
 </style>
 </head>
 
@@ -1144,10 +1318,13 @@ const dias = [
     },
     // ==================== DÍA 22 ====================
     {
-            "titulo": "Recompensa legendaria",
-            "mensaje": "¡Has encontrado un objeto legendario! ✨ Su poder consiste en recordarte que eres alguien muy especial para mí. Su efecto es permanente.",
-            "tipo": "Videojuegos",
-            "imagen": ""
+            
+    "titulo": "Operación: nuestros recuerdos ❤️",
+    "mensaje": "Hay momentos de nuestra historia que guardo con muchísimo cariño. Algunos me hacen sonreír, otros me recuerdan lo mucho que hemos vivido y algunos cambiaron por completo el rumbo de lo nuestro.\n\nHoy tendrás que demostrar qué tanto recuerdas nuestra historia. Encontrarás cuatro pistas y cada una esconde una palabra relacionada con algo que vivimos juntos.\n\nLee con atención, descubre la respuesta y toma exactamente el número de letra que te indique. Guarda cada letra porque al final tendrás que acomodarlas para descubrir un mensaje secreto.\n\n¿Estás listo? ¡Comienza la misión!",
+    "tipo": "Misión especial",
+    "imagen": "foto22.jpeg",
+    "juego": "amor"
+
     },
     // ==================== DÍA 23 ====================
     {
@@ -1324,6 +1501,14 @@ function abrirDia(indice) {
 
     document.getElementById("mensaje").textContent =
         dia.mensaje;
+
+    const contenedorMensaje = document.getElementById("mensaje");
+
+if (dia.juego === "amor") {
+    iniciarJuegoAmor22();
+} else {
+    contenedorMensaje.textContent = dia.mensaje;
+}
 
     const esDia11 = (indice + 1) === 11;
 
@@ -1725,6 +1910,285 @@ function actualizarProgreso() {
 }
 
 actualizarProgreso();
+
+
+// ======================================
+// DÍA 22 - OPERACIÓN AMOR
+// ======================================
+
+const pistasAmor22 = [
+    {
+        titulo: "Pista 1. Aquella tarde bajo la lluvia",
+        imagen: "",
+        mensaje: "Después de aquella primera pregunta que me animé a hacerte, llegó nuestro primer encuentro. Los dos estábamos muy nerviosos, llovía muchísimo y, aun así, disfrutamos tanto de estar juntos que perdimos la noción del tiempo. Ni siquiera nos dimos cuenta de que ya estaban por cerrar. Fue uno de esos momentos en los que, sin planearlo, ninguno quería que terminara la cita.",
+        pregunta: "¿En qué lugar compartimos ese primer encuentro?",
+        instruccion: "Escribe tu respuesta y toma la segunda letra.",
+        respuesta: "CAFETERÍA",
+        posicion: 2
+    },
+    {
+        titulo: "Pista 2. Una página difícil de nuestra historia",
+        imagen: "",
+        mensaje: "No todos nuestros recuerdos son fáciles de recordar. Hubo un momento en el que nuestra historia se detuvo de una manera que no esperaba, justo cuando yo atravesaba un momento muy delicado de salud. Fue una etapa dolorosa, pero también forma parte de nuestro camino y de cómo llegamos a donde estamos hoy.",
+        pregunta: "¿Qué fue lo que ocurrió entre nosotros?",
+        instruccion: "Escribe tu respuesta y toma la cuarta letra.",
+        respuesta: "TERMINAMOS",
+        posicion: 4
+    },
+    {
+        titulo: "Pista 3. La hortensia que cambió el final",
+        imagen: "",
+        mensaje: "Recuerdo que llegué a aquel encuentro con una intención muy distinta a la que terminó sucediendo. Llevaba algo especial para ti porque quería despedirme de una manera bonita y cerrar nuestra historia sin quedarnos con un mal recuerdo. Pero a veces la vida nos sorprende: lo que parecía un adiós terminó convirtiéndose en el comienzo de una nueva etapa.",
+        pregunta: "¿Qué fue lo que decidimos darnos aquel día?",
+        instruccion: "Escribe tu respuesta y toma la primera letra.",
+        respuesta: "OPORTUNIDAD",
+        posicion: 1
+    },
+    {
+        titulo: "Pista 4. Un detalle que sigue haciéndome feliz",
+        imagen: "",
+        mensaje: "Hay detalles que se vuelven especiales no por su precio, sino por lo que nos hacen sentir. Todavía recuerdo aquella sorpresa que llegó hasta mi casa y me hizo muchísima ilusión. Desde entonces, cada día 19 y en otras fechas importantes, has encontrado una manera de hacerme sentir querida con este mismo detalle.",
+        pregunta: "¿Qué es eso que tantas veces me has regalado y que siempre me hace sonreír?",
+        instruccion: "Escribe tu respuesta y toma la cuarta letra.",
+        respuesta: "FLORES",
+        posicion: 4
+    }
+];
+
+let pistaActualAmor22 = 0;
+let letrasAmor22 = [];
+
+function normalizarRespuestaAmor22(texto) {
+    return texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, "");
+}
+
+function iniciarJuegoAmor22() {
+    pistaActualAmor22 = 0;
+    letrasAmor22 = [];
+    mostrarPistaAmor22();
+}
+
+function mostrarPistaAmor22() {
+    const contenedor = document.getElementById("mensaje");
+    const pista = pistasAmor22[pistaActualAmor22];
+
+    if (!pista) return;
+
+    contenedor.innerHTML = `
+        <div class="mision-amor22">
+
+            <div class="progreso-amor22">
+                <span>PROGRESO DE LA MISIÓN</span>
+                <span>${pistaActualAmor22 + 1} / 4</span>
+            </div>
+
+            <div class="barras-amor22">
+                ${pistasAmor22.map((p, i) => `
+                    <div class="barra-amor22 ${i <= pistaActualAmor22 ? "activa" : ""}"></div>
+                `).join("")}
+            </div>
+
+            <h2>${pista.titulo}</h2>
+
+            <p class="historia-amor22">
+                ${pista.mensaje}
+            </p>
+
+            <div class="pregunta-amor22">
+                <strong>${pista.pregunta}</strong>
+            </div>
+
+            <p class="instruccion-amor22">
+                ${pista.instruccion}
+            </p>
+
+            <input
+                type="text"
+                id="respuestaAmor22"
+                class="entrada-amor22"
+                placeholder="Escribe tu respuesta..."
+                autocomplete="off"
+                onkeydown="if(event.key === 'Enter') comprobarPistaAmor22()"
+            >
+
+            <button
+                type="button"
+                class="boton-amor22"
+                onclick="comprobarPistaAmor22()"
+            >
+                Comprobar respuesta
+            </button>
+
+            <p id="feedbackAmor22" class="feedback-amor22"></p>
+
+        </div>
+    `;
+
+    document.getElementById("respuestaAmor22").focus();
+}
+
+function comprobarPistaAmor22() {
+    const entrada = document.getElementById("respuestaAmor22");
+    const feedback = document.getElementById("feedbackAmor22");
+
+    const respuestaUsuario = normalizarRespuestaAmor22(entrada.value);
+    const pista = pistasAmor22[pistaActualAmor22];
+
+    if (!respuestaUsuario) {
+        feedback.textContent = "¡Escribe tu respuesta para continuar!";
+        feedback.className = "feedback-amor22 incorrecto";
+        return;
+    }
+
+    const respuestaCorrecta = normalizarRespuestaAmor22(pista.respuesta);
+
+    if (respuestaUsuario === respuestaCorrecta) {
+
+        const letra = pista.respuesta[pista.posicion - 1];
+
+        letrasAmor22.push(letra);
+
+        feedback.textContent = `¡Muy bien! Encontraste la letra ${letra}. ❤️`;
+        feedback.className = "feedback-amor22 correcto";
+
+        setTimeout(() => {
+            pistaActualAmor22++;
+
+            if (pistaActualAmor22 < pistasAmor22.length) {
+                mostrarPistaAmor22();
+            } else {
+                mostrarDesafioFinalAmor22();
+            }
+        }, 1200);
+
+    } else {
+        feedback.textContent = "¡Todavía no! Recuerda bien ese momento e inténtalo otra vez. ❤️";
+        feedback.className = "feedback-amor22 incorrecto";
+        entrada.value = "";
+        entrada.focus();
+    }
+}
+
+function mostrarDesafioFinalAmor22() {
+    const contenedor = document.getElementById("mensaje");
+
+    // Se presentan las letras en un orden diferente.
+    const letrasMezcladas = [
+        letrasAmor22[1],
+        letrasAmor22[3],
+        letrasAmor22[0],
+        letrasAmor22[2]
+    ];
+
+    contenedor.innerHTML = `
+        <div class="mision-amor22">
+
+            <h2>¡Encontraste los cuatro recuerdos!</h2>
+
+            <p class="historia-amor22">
+                Cada respuesta te llevó a un pedacito de nuestra historia.
+                Ahora tienes cuatro letras, pero todavía falta descubrir
+                el mensaje que esconden.
+            </p>
+
+            <div class="letras-amor22">
+                ${letrasMezcladas.join(" · ")}
+            </div>
+
+            <p class="pregunta-amor22">
+                Acomoda las letras y escribe la palabra secreta.
+            </p>
+
+            <input
+                type="text"
+                id="palabraFinalAmor22"
+                class="entrada-amor22"
+                placeholder="¿Cuál es el mensaje secreto?"
+                autocomplete="off"
+                onkeydown="if(event.key === 'Enter') comprobarPalabraFinalAmor22()"
+            >
+
+            <button
+                type="button"
+                class="boton-amor22"
+                onclick="comprobarPalabraFinalAmor22()"
+            >
+                Descubrir mensaje
+            </button>
+
+            <p id="feedbackFinalAmor22" class="feedback-amor22"></p>
+
+        </div>
+    `;
+
+    document.getElementById("palabraFinalAmor22").focus();
+}
+
+function comprobarPalabraFinalAmor22() {
+    const entrada = document.getElementById("palabraFinalAmor22");
+    const feedback = document.getElementById("feedbackFinalAmor22");
+
+    const respuesta = normalizarRespuestaAmor22(entrada.value);
+
+    if (respuesta === "amor") {
+        mostrarRecompensaAmor22();
+    } else {
+        feedback.textContent = "¡Casi! Intenta acomodar las cuatro letras de otra manera. ❤️";
+        feedback.className = "feedback-amor22 incorrecto";
+        entrada.value = "";
+        entrada.focus();
+    }
+}
+
+function mostrarRecompensaAmor22() {
+    const contenedor = document.getElementById("mensaje");
+
+    contenedor.innerHTML = `
+        <div class="mision-amor22 recompensa-amor22">
+
+            <div class="corazon-amor22">❤️</div>
+
+            <h2>¡MISIÓN CUMPLIDA!</h2>
+
+            <div class="palabra-final-amor22">AMOR</div>
+
+            <p class="historia-amor22">
+                ¡Lo lograste!
+            </p>
+
+            <p class="historia-amor22">
+                Cada respuesta te llevó a un pedacito de nuestra historia.
+                No todo ha sido perfecto ni todo ha sido sencillo, pero hay
+                algo que me gusta mucho de lo que estamos haciendo: seguimos
+                creando recuerdos, aprendiendo el uno del otro y encontrando
+                nuevas razones para sonreír juntos.
+            </p>
+
+            <div class="premio-amor22">
+                <h3>¡Tienes una recompensa pendiente! 💌</h3>
+
+                <p>
+                    Muy pronto la descubriras.
+                </p>
+
+                <p>
+                    <strong>Podrás reclamar tu premio el 24 de diciembre.</strong>
+                </p>
+
+                <p>
+                    ¡No olvides cobrarlo! ❤️
+                </p>
+            </div>
+
+        </div>
+    `;
+}
+
 
 </script>
 
