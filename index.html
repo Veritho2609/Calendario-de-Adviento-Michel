@@ -868,6 +868,221 @@ footer {
     .contrato-tabla26 td, .contrato-tabla26 th { padding: 7px 6px; }
 }
 
+
+/* =====================================
+   DÍA 29 - COLECCIÓN DE TARJETAS
+===================================== */
+
+.dia29-contenedor {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    color: #fff4df;
+    padding: 12px;
+}
+
+.dia29-encabezado h2 {
+    color: #f1ce78;
+    font-size: clamp(23px, 5vw, 32px);
+    margin-bottom: 8px;
+}
+
+.dia29-encabezado p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.dia29-progreso {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 13px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid #d9b65f;
+    border-radius: 12px;
+}
+
+.dia29-progreso-texto {
+    color: #f5d47f;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.dia29-barra-fondo {
+    width: 100%;
+    height: 11px;
+    background: #30131e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.dia29-barra {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a52d48, #f3d17d);
+    transition: width 0.5s ease;
+}
+
+.dia29-instruccion {
+    margin: 22px 0;
+    font-size: 14px;
+    color: #f8dfb4;
+}
+
+.dia29-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    justify-content: center;
+    gap: 25px 20px;
+    margin: 25px auto;
+}
+
+.dia29-elemento {
+    width: 100%;
+    min-width: 0;
+}
+
+.dia29-carta {
+    width: 100%;
+    aspect-ratio: 2.5 / 3.5;
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dia29-carta-interior {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.dia29-carta.volteada .dia29-carta-interior {
+    transform: rotateY(180deg);
+}
+
+.dia29-cara {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 3px solid #e7c36e;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 5px 15px #0007;
+}
+
+.dia29-cara img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dia29-reverso {
+    transform: rotateY(180deg);
+}
+
+.dia29-numero {
+    color: #f0ce78;
+    font-size: 13px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.dia29-estado {
+    color: #f5e4d0;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.dia29-mensaje {
+    display: none;
+    background: linear-gradient(145deg, #fff5e4, #f1dfc5);
+    color: #582638;
+    border: 2px solid #dfbb66;
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 12px;
+    text-align: left;
+    animation: dia29Aparecer 0.6s ease;
+}
+
+.dia29-mensaje.visible {
+    display: block;
+}
+
+.dia29-mensaje h3 {
+    color: #922c43;
+    font-size: 16px;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.dia29-mensaje p {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+@keyframes dia29Aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dia29-final {
+    display: none;
+    max-width: 550px;
+    margin: 30px auto 10px;
+    padding: 22px;
+    border: 2px solid #e7c36e;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #285c45, #173d2d);
+    animation: dia29Aparecer 0.8s ease;
+}
+
+.dia29-final.visible {
+    display: block;
+}
+
+.dia29-final h3 {
+    color: #f5d47f;
+}
+
+.dia29-final p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (min-width: 600px) {
+    .dia29-grid {
+        grid-template-columns: repeat(3, minmax(0, 180px));
+    }
+}
+
+@media (max-width: 360px) {
+    .dia29-grid {
+        gap: 20px 12px;
+    }
+
+    .dia29-mensaje {
+        padding: 10px;
+    }
+
+    .dia29-mensaje p {
+        font-size: 12px;
+    }
+}
+
+
 </style>
 </head>
 
@@ -1270,7 +1485,66 @@ footer {
         <div id="respuestaContrato26" class="contrato-respuesta26" aria-live="polite"></div>
     </div>
     <p class="contrato-pie26">DOCUMENTO ELABORADO CON AMOR POR VERITO · ❤️</p>
+
+    
+
+
 </section>
+
+        <!-- DÍA 29: COLECCIÓN DE TARJETAS -->
+<div id="tarjetasDia29" hidden>
+
+    <div class="dia29-contenedor">
+
+        <div class="dia29-encabezado">
+            <h2>Nuestra colección ❤️</h2>
+            <p>
+                Cinco recuerdos, cinco pequeñas partes de nuestra historia.
+                <br>
+                Descubre cada una de nuestras tarjetas, amor.
+            </p>
+        </div>
+
+        <div class="dia29-progreso">
+            <div class="dia29-progreso-texto" id="dia29-progreso-texto">
+                Colección descubierta: 0 / 5
+            </div>
+
+            <div class="dia29-barra-fondo">
+                <div class="dia29-barra" id="dia29-barra"></div>
+            </div>
+        </div>
+
+        <p class="dia29-instruccion">
+            ✨ Toca cada tarjeta para descubrir su recuerdo ✨
+        </p>
+
+        <div class="dia29-grid" id="dia29-grid"></div>
+
+        <div class="dia29-final" id="dia29-final">
+            <h3>🏆 ¡Colección completada! ❤️</h3>
+
+            <p>
+                ¡Lo lograste, amor! Has descubierto cinco pequeños
+                pedacitos de nuestra historia.
+            </p>
+
+            <p>
+                Cada tarjeta guarda un momento, un sentimiento y una razón
+                por la que me encanta compartir esta aventura contigo.
+            </p>
+
+            <p>
+                Pero nuestra colección todavía no está terminada...
+                nos quedan muchísimos recuerdos por crear.
+            </p>
+
+            <p><strong>Con mucho amor, Verito ❤️</strong></p>
+        </div>
+
+    </div>
+
+</div>
 
 
         <div id="videoDia" class="video-dia" hidden></div>
@@ -1511,10 +1785,10 @@ const dias = [
     },
     // ==================== DÍA 29 ====================
     {
-            "titulo": "La misión antes del final",
-            "mensaje": "Antes de terminar el año, quiero que hagamos algo: recordar nuestro momento favorito juntos y contarnos qué nos gustaría repetir el próximo año.",
-            "tipo": "Misión final",
-            "imagen": ""
+    
+    titulo: "Nuestra colección de recuerdos ❤️",
+    mensaje: "Cinco recuerdos, cinco pequeñas partes de nuestra historia. Descubre cada una de nuestras tarjetas, amor.",
+    tipo: "tarjetas"
     },
     // ==================== DÍA 30 ====================
     {
@@ -1653,10 +1927,15 @@ if (dia.juego === "amor") {
 
     const esDia11 = (indice + 1) === 11;
     const esDia26 = (indice + 1) === 26;
+    const esDia29 = (indice + 1) === 29;
 
-document.getElementById("mensaje").hidden = esDia11 || esDia26;
+document.getElementById("mensaje").hidden =
+    esDia11 || esDia26 || esDia29;
+
 document.getElementById("juegoDia11").hidden = !esDia11;
 document.getElementById("contratoDia26").hidden = !esDia26;
+
+document.getElementById("tarjetasDia29").hidden = !esDia29;
 
 if (esDia11) {
     actualizarJuego11();
@@ -1666,6 +1945,9 @@ if (esDia26) {
     const respuestaContrato = document.getElementById("respuestaContrato26");
     respuestaContrato.classList.remove("visible");
     respuestaContrato.textContent = "";
+}
+if (esDia29) {
+    prepararTarjetasDia29();
 }
 
     // MOSTRAR VIDEO CUANDO EL DÍA TENGA UNA CANCIÓN
@@ -2351,6 +2633,160 @@ function mostrarRecompensaAmor22() {
     `;
 }
 
+/* ==========================================
+   DÍA 29 - COLECCIÓN DE RECUERDOS
+========================================== */
+
+const recuerdosDia29 = [
+    {
+        titulo: "Un detalle que florece en mi corazón 🌸",
+        mensaje: "Amor, hay detalles que se quedan guardados en el corazón, no por lo grandes que sean, sino por lo que nos hacen sentir. Esta flor me recuerda lo bonito que es recibir algo de ti y saber que detrás de esos pequeños gestos hay cariño. Me encanta tener recuerdos así contigo."
+    },
+    {
+        titulo: "Un día que siempre recordaré 🌻",
+        mensaje: "Ese detalle tan bonito se convirtió en uno de esos recuerdos que me gusta volver a visitar. Las flores amarillas siempre tendrán un significado especial para mí porque me recuerdan a ti, a tu cariño y a la ilusión de esta nueva etapa que estamos construyendo."
+    },
+    {
+        titulo: "El comienzo de algo nuestro ❤️",
+        mensaje: "Me gusta recordar ese día porque representa una decisión muy bonita: volver a elegirnos y darnos la oportunidad de construir algo juntos. No sabía exactamente todo lo que nos esperaba, pero sí sabía que quería seguir descubriendo esta historia contigo. Y hoy me hace feliz que sigamos escribiéndola."
+    },
+    {
+        titulo: "Donde puedo ser yo misma 🏡",
+        mensaje: "Contigo he descubierto que a veces no hace falta hacer grandes planes para ser feliz. Me basta con estar cerquita de ti, abrazarte, descansar juntos y sentir esa tranquilidad tan bonita. Me encanta saber que podemos encontrar paz simplemente estando el uno con el otro."
+    },
+    {
+        titulo: "Lo bonito todavía está por venir ✨",
+        mensaje: "Amor, todavía tenemos muchísimas cosas por vivir: lugares que conocer, comidas que preparar, tardes de películas, paseos, risas y hasta pequeñas locuras que algún día recordaremos. No sé exactamente qué nos espera, pero me emociona pensar en todo lo que podemos construir y descubrir juntos. Quiero que sigamos sumando recuerdos."
+    }
+];
+
+let descubiertasDia29 = new Set();
+
+function prepararTarjetasDia29() {
+
+    const grid = document.getElementById("dia29-grid");
+
+    if (!grid) return;
+
+    // Reiniciar el descubrimiento al abrir la actividad
+    descubiertasDia29 = new Set();
+
+    document.getElementById("dia29-final").classList.remove("visible");
+
+    document.getElementById("dia29-progreso-texto").textContent =
+        "Colección descubierta: 0 / 5";
+
+    document.getElementById("dia29-barra").style.width = "0%";
+
+    grid.innerHTML = recuerdosDia29.map((recuerdo, indice) => {
+
+        const numero = indice + 1;
+
+        return `
+            <div class="dia29-elemento">
+
+                <div class="dia29-carta"
+                     id="dia29-carta-${numero}"
+                     onclick="voltearTarjeta29(${numero})">
+
+                    <div class="dia29-carta-interior">
+
+                        <div class="dia29-cara">
+                            <img src="tarjetaAtras.jpg"
+                                 alt="Reverso de la tarjeta ${numero}">
+                        </div>
+
+                        <div class="dia29-cara dia29-reverso">
+                            <img src="tarjeta${numero}.jpeg"
+                                 alt="Tarjeta ${numero}">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="dia29-numero">
+                    TARJETA 0${numero}
+                </div>
+
+                <div class="dia29-estado"
+                     id="dia29-estado-${numero}">
+                    Por descubrir
+                </div>
+
+                <div class="dia29-mensaje"
+                     id="dia29-mensaje-${numero}">
+
+                    <h3>${recuerdo.titulo}</h3>
+                    <p>${recuerdo.mensaje}</p>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+function voltearTarjeta29(numero) {
+
+    if (descubiertasDia29.has(numero)) return;
+
+    const tarjeta = document.getElementById(
+        "dia29-carta-" + numero
+    );
+
+    const mensaje = document.getElementById(
+        "dia29-mensaje-" + numero
+    );
+
+    const estado = document.getElementById(
+        "dia29-estado-" + numero
+    );
+
+    if (!tarjeta || !mensaje || !estado) return;
+
+    descubiertasDia29.add(numero);
+
+    tarjeta.classList.add("volteada");
+
+    estado.textContent = "¡Descubierta! ❤️";
+
+    setTimeout(() => {
+
+        mensaje.classList.add("visible");
+
+        actualizarProgresoDia29();
+
+    }, 450);
+}
+
+function actualizarProgresoDia29() {
+
+    const total = descubiertasDia29.size;
+
+    document.getElementById("dia29-progreso-texto").textContent =
+        "Colección descubierta: " + total + " / 5";
+
+    document.getElementById("dia29-barra").style.width =
+        (total / 5 * 100) + "%";
+
+    if (total === 5) {
+
+        setTimeout(() => {
+
+            const final = document.getElementById("dia29-final");
+
+            final.classList.add("visible");
+
+            final.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 700);
+
+    }
+}
 
 </script>
 
